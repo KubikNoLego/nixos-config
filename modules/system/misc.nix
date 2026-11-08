@@ -1,10 +1,12 @@
-{ pkgs, inputs, ... }:
-
 {
+  pkgs,
+  inputs,
+  ...
+}: {
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    vim 
+    vim
     neovim
     wget
     yazi
@@ -23,7 +25,7 @@
     alejandra
   ];
 
-  nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
+  nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
 
   environment.sessionVariables = {
     STEAM_EXTRA_COMPAT_TOOLS_PATHS = "/home/kubik/.steam/compatibilitytools.d";
@@ -44,7 +46,8 @@
   system.autoUpgrade.enable = true;
   system.autoUpgrade.dates = "weekly";
 
-  nix.gc = { automatic = true;
+  nix.gc = {
+    automatic = true;
     dates = "daily";
     options = "--delete-older-than 10d";
   };
@@ -63,5 +66,5 @@
 
   programs.localsend.enable = true;
 
-  system.stateVersion = "26.05"; 
+  system.stateVersion = "26.05";
 }

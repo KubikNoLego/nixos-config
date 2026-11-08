@@ -1,7 +1,9 @@
-{ config, lib, pkgs, ... }:
-
 {
-  
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ../../modules/home/ghostty.nix
     ../../modules/home/fish.nix
@@ -32,6 +34,8 @@
     yt-dlp
     uv
     nodejs
+    nixd
+    alejandra
     rustc
     cargo
     rustfmt
@@ -56,7 +60,7 @@
     krita
     lazygit
   ];
-  
+
   home.pointerCursor = {
     enable = true;
     name = "Bibata-Modern-Ice";
@@ -73,9 +77,8 @@
     notify = true;
     tray = "never";
   };
- 
 
-  home.activation.niriConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+  home.activation.niriConfig = lib.hm.dag.entryAfter ["linkGeneration"] ''
     niriConfig="$HOME/.config/niri/config.kdl"
     niriConfigSource="${../../modules/system/niri/config.kdl}"
 
@@ -95,9 +98,9 @@
   programs.home-manager.enable = true;
 
   dconf.settings = {
-  "org/gnome/desktop/interface" = {
-    gtk-theme = "adw-gtk3";
-    color-scheme = "prefer-dark";
+    "org/gnome/desktop/interface" = {
+      gtk-theme = "adw-gtk3";
+      color-scheme = "prefer-dark";
+    };
   };
-};
 }

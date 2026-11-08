@@ -15,7 +15,14 @@
     };
   };
 
-  outputs = { self, nixpkgs, noctalia, home-manager, nix-flatpak, ... }@inputs: {
+  outputs = {
+    self,
+    nixpkgs,
+    noctalia,
+    home-manager,
+    nix-flatpak,
+    ...
+  } @ inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -30,7 +37,7 @@
         home-manager.nixosModules.default
         nix-flatpak.nixosModules.nix-flatpak
 
-        ({ pkgs, ... }: {
+        ({pkgs, ...}: {
           environment.systemPackages = with pkgs; [
             ghostty
             xwayland-satellite

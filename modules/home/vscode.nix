@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   programs.vscode = {
     enable = true;
 
@@ -27,6 +25,9 @@
         "editor.minimap.renderCharacters" = false;
         "editor.formatOnSave" = true;
         "editor.defaultFormatter" = "esbenp.prettier-vscode";
+        "[nix]" = {
+          "editor.defaultFormatter" = "jnoortheen.nix-ide";
+        };
 
         # Терминал
         "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font";
@@ -37,20 +38,16 @@
         "window.title" = "\${dirty}\${rootName} — \${appName}";
         "workbench.startupEditor" = "welcomePage";
 
-        "nix.serverPath"= "nixd";
-        "nix.enableLanguageServer"= true;
-        "nixpkgs"= {
-          "expr"= "import <nixpkgs> { }";
-        };
-        "formatting"= {
-          "command"= [ "alejandra" ];
-        };
-        "options"= {
-          "home-manager"= {
-            "expr"= "(builtins.getFlake \"/absolute/path/to/flake\").homeConfigurations.<name>.options";
-          };
-          "nixos"= {
-            "expr"= "(builtins.getFlake \"/absolute/path/to/flake\").nixosConfigurations.<name>.options";
+        "nix.serverPath" = "nixd";
+        "nix.enableLanguageServer" = true;
+        "nix.serverSettings" = {
+          nixd = {
+            nixpkgs.expr = "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs { }";
+            formatting.command = ["alejandra"];
+            options = {
+              nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.nixos.options";
+              "home-manager".expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.nixos.options.home-manager.users.type.getSubOptions []";
+            };
           };
         };
       };

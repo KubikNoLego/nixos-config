@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   programs.fastfetch = {
     enable = true;
     settings = {
@@ -13,13 +11,13 @@
       };
 
       modules = [
-	      "title"
-	      "separator"
-	      "os"
-	      "uptime"
-	      "wm"
-	      "memory"
-	      "swap"
+        "title"
+        "separator"
+        "os"
+        "uptime"
+        "wm"
+        "memory"
+        "swap"
       ];
     };
   };

@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   services.greetd.enable = true;
 
   services.displayManager.noctalia-greeter = {
@@ -11,5 +9,4 @@
       keyboard.layout = "us";
     };
   };
-
 }

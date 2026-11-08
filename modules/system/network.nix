@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   # Enable networking
   networking.networkmanager.enable = true;
 
@@ -27,5 +25,4 @@
       "com.github.tchx84.Flatseal"
     ];
   };
-
 }
