@@ -6,21 +6,22 @@
     enable = true;
 
     interactiveShellInit = ''
-      set fish_greeting
+      set -g fish_greeting ""
       set -gx EDITOR nvim
       set -gx VISUAL nvim
       if status is-interactive; and command -q fastfetch
         fastfetch
+        zoxide init fish | source
       end
     '';
 
     shellAliases = {
       ls = "eza --icons";
       ll = "eza -lah --icons";
+      lt = "eza --icons --tree";
       cat = "bat";
       grep = "rg";
-      v = "nvim";
-      y = "yazi";
+      cd = "z";
     };
 
     shellAbbrs = {
