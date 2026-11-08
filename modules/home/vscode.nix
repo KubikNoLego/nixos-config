@@ -36,6 +36,23 @@
         # Заголовок окна
         "window.title" = "\${dirty}\${rootName} — \${appName}";
         "workbench.startupEditor" = "welcomePage";
+
+        "nix.serverPath"= "nixd";
+        "nix.enableLanguageServer"= true;
+        "nixpkgs"= {
+          "expr"= "import <nixpkgs> { }";
+        };
+        "formatting"= {
+          "command"= [ "alejandra" ];
+        };
+        "options"= {
+          "home-manager"= {
+            "expr"= "(builtins.getFlake \"/absolute/path/to/flake\").homeConfigurations.<name>.options";
+          };
+          "nixos"= {
+            "expr"= "(builtins.getFlake \"/absolute/path/to/flake\").nixosConfigurations.<name>.options";
+          };
+        };
       };
 
       # Расширения

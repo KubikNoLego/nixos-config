@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ ... }:
 
 {
   environment.etc."polkit-1/rules.d/40-nopasswd-kubik.rules".text = ''
