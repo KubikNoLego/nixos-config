@@ -14,5 +14,6 @@
       freetype
     ];
   };
+
   programs.gamemode.enable = true;
 }
