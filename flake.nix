@@ -16,7 +16,6 @@
   };
 
   outputs = {
-    self,
     nixpkgs,
     noctalia,
     home-manager,
@@ -36,44 +35,6 @@
         noctalia.nixosModules.default
         home-manager.nixosModules.default
         nix-flatpak.nixosModules.nix-flatpak
-
-        ({pkgs, ...}: {
-          environment.systemPackages = with pkgs; [
-            ghostty
-            xwayland-satellite
-            grim
-            slurp
-          ];
-
-          security.polkit.enable = true;
-
-          nix.settings = {
-            extra-substituters = [
-              "https://noctalia.cachix.org"
-            ];
-
-            extra-trusted-public-keys = [
-              "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-            ];
-          };
-
-          nixpkgs.config = {
-            problems.handlers."gtk+".broken = "warn";
-          };
-
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-
-            extraSpecialArgs = {
-              inherit inputs;
-            };
-
-            backupFileExtension = ".bak";
-
-            users.kubik = import ./hosts/default/home.nix;
-          };
-        })
       ];
     };
   };

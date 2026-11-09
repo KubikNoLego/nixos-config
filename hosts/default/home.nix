@@ -9,7 +9,11 @@
     ../../modules/home/fish.nix
     ../../modules/home/fastfetch.nix
     ../../modules/home/git.nix
+    ../../modules/home/neovim.nix
+    ../../modules/home/steam.nix
+    ../../modules/home/uv.nix
     ../../modules/home/vscode.nix
+    ../../modules/home/yazi.nix
   ];
 
   home.username = "kubik";
@@ -22,17 +26,14 @@
   '';
 
   home.packages = with pkgs; [
-    fastfetch
     btop
     firefox
     telegram-desktop
     mpv
     imv
-    vscode
-    matugen
     vesktop
     yt-dlp
-    uv
+
     nodejs
     nixd
     alejandra
@@ -41,15 +42,16 @@
     rustfmt
     clippy
     rust-analyzer
+    lazygit
+
     upscayl
+    kdePackages.kdenlive
+    krita
+
     millennium
     heroic
-    protontricks
-    winetricks
-    mangohud
     cava
     vitetris
-    kdePackages.kdenlive
     kdePackages.dolphin
     nautilus
     adw-gtk3
@@ -57,8 +59,6 @@
     kdePackages.kio-extras
     kdePackages.qt6ct
     kdePackages.plasma-integration
-    krita
-    lazygit
   ];
 
   home.pointerCursor = {

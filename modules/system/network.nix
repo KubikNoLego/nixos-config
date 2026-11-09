@@ -4,7 +4,6 @@
 
   services.udisks2.enable = true;
   services.dbus.enable = true;
-  security.polkit.enable = true;
 
   services.flatpak = {
     enable = true;

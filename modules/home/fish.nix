@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{...}: {
   programs.fish = {
     enable = true;
 
@@ -8,7 +8,6 @@
       set -gx VISUAL nvim
       if status is-interactive; and command -q fastfetch
         fastfetch
-        zoxide init fish | source
       end
     '';
 
@@ -66,17 +65,4 @@
       "--border"
     ];
   };
-
-  home.packages = with pkgs; [
-    eza
-    bat
-    ripgrep
-    fd
-    fzf
-    zoxide
-    starship
-    fastfetch
-    neovim
-    yazi
-  ];
 }
