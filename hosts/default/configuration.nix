@@ -29,6 +29,8 @@
 
   nixpkgs.config.problems.handlers."gtk+".broken = "warn";
 
+  services.redis.servers."".enable = true;
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
