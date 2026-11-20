@@ -1,0 +1,10 @@
+{...}: {
+  xdg.mimeApps = {
+    enable = true;
+
+    defaultApplications = {
+      "inode/directory" = "org.kde.dolphin.desktop";
+      "application/x-gnome-saved-search" = "org.kde.dolphin.desktop";
+    };
+  };
+}

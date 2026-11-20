@@ -645,7 +645,7 @@ binds {
 }
 
 environment {
-    QT_QPA_PLATFORMTHEME "xdgdesktopportal"
+    QT_QPA_PLATFORMTHEME "qt6ct"
 }
 
 include "noctalia.kdl"

@@ -14,6 +14,7 @@
     ../../modules/home/uv.nix
     ../../modules/home/vscode.nix
     ../../modules/home/yazi.nix
+    ../../modules/home/mimeApps.nix
   ];
 
   home.username = "kubik";
@@ -58,6 +59,7 @@
     kdePackages.qtsvg
     kdePackages.kio-extras
     kdePackages.qt6ct
+    qt6Packages.qt6ct
     kdePackages.plasma-integration
   ];
 
