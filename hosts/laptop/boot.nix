@@ -1,12 +1,11 @@
 { pkgs, ... }: {
 
-  # TODO: заполнить загрузчик для ноутбука (EFI / GRUB / systemd-boot).
-  # Не копировать настройки ПК без проверки — устройство загрузки может отличаться
-  # от /dev/sda, а ноутбуки обычно используют EFI.
+  # Загрузчик ноутбука (EFI). Перед пересборкой уточните устройство загрузки
+  # на реальном железе — на ноутбуках обычно не /dev/sda.
+  boot.loader.grub.enable = true;
+  boot.loader.grub.efiSupport = true;
+  boot.loader.grub.device = "/dev/sda";  # TODO: уточнить устройство на ноутбуке
+  boot.loader.efi.canTouchEfiVariables = true;
 
-  # boot.loader.grub.enable = true;
-  # boot.loader.grub.device = "/dev/sda";
-  # boot.loader.efi.canTouchEfiVariables = true;
-
-  # boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 }

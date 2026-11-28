@@ -1,10 +1,29 @@
-{ pkgs, ... }: {
+{config, ...}: {
+  services.xserver.videoDrivers = [
+    "modesetting"
+    "nvidia"
+  ];
 
-  # TODO: заполнить видеодрайвер ноутбука.
-  # Не копировать настройки десктопа — видеокарта ноутбука может отличаться
-  # (например, встроенная Intel/AMD или гибридная графика).
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
 
-  # hardware.graphics.enable = true;
-  # services.xserver.videoDrivers = [ ... ];
-  # hardware.nvidia = { ... };  # если применимо
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = false;
+    nvidiaSettings = true;
+
+    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+
+    prime = {
+      offload = {
+        enable = true;
+        enableOffloadCmd = true;
+      };
+
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
 }
