@@ -20,6 +20,9 @@
   environment.sessionVariables = {
     QT_QPA_PLATFORMTHEME = "qt6ct";
     QT_PLUGIN_PATH = "${pkgs.kdePackages.kio}/lib/qt-6/plugins";
+    XDG_DATA_DIRS = [
+      "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+    ];
   };
   programs.niri.enable = true;
 
