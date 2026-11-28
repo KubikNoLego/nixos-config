@@ -1,7 +1,8 @@
-{ lib, pkgs, ... }: {
-
-  services.greetd.enable = true;
-
+{
+  lib,
+  pkgs,
+  ...
+}: {
   services.displayManager.noctalia-greeter = {
     enable = true;
 
@@ -37,11 +38,10 @@
     ];
 
     config.niri = {
-      default = lib.mkForce [ "kde" "gnome" "gtk" ];
+      default = lib.mkForce ["kde" "gnome" "gtk"];
 
-      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
-      "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
-
+      "org.freedesktop.impl.portal.FileChooser" = ["kde"];
+      "org.freedesktop.impl.portal.ScreenCast" = ["gnome"];
     };
   };
 

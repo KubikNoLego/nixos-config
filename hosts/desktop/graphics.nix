@@ -1,10 +1,11 @@
-{ pkgs, ... }: {
-
+{config, ...}: {
   # === NVIDIA GeForce GTX 1050Ti (Pascal) ===
-  services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.videoDrivers = ["nvidia"];
 
   hardware.nvidia = {
+    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+    open = false;
     modesetting.enable = true;
-    open = false;  # для 1050Ti (Pascal) используется закрытый драйвер
+    nvidiaSettings = true;
   };
 }
