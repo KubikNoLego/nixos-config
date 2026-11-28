@@ -1,0 +1,12 @@
+# NixOS build artifacts
+result
+result-*
+
+# Editor/IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
