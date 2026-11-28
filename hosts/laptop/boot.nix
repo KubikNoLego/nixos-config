@@ -1,9 +1,17 @@
-{ pkgs, lib, ... }: {
-# Загрузчик ноутбука (EFI). Устройство уточнено по lsblk: /dev/nvme0n1.
-# device удален — для EFI-режима GRUB не нужен дисковое устройство,
-# он загружается через EFI переменные (efiSupport + canTouchEfiVariables)
+{
+  pkgs,
+  lib,
+  ...
+}: {
+  # Загрузчик ноутбука (UEFI)
+  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    device = lib.mkForce "nodev";
+  };
 
-boot.loader.grub.enable = true;
-boot.loader.grub.efiSupport = true;
-boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.efi = {
+    canTouchEfiVariables = true;
+    efiSysMountPoint = "/boot";
+  };
 }
