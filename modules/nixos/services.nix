@@ -17,8 +17,10 @@
     systemd.enable = true;
     recommendedServices.enable = true;
   };
-  environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qt6ct";
-
+  environment.sessionVariables = {
+    QT_QPA_PLATFORMTHEME = "qt6ct";
+    QT_PLUGIN_PATH = "${pkgs.kdePackages.kio}/lib/qt-6/plugins";
+  };
   programs.niri.enable = true;
 
   environment.systemPackages = with pkgs; [

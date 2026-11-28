@@ -70,14 +70,13 @@
     nautilus
     adw-gtk3
     kdePackages.qtsvg
+    kdePackages.kio
     kdePackages.kio-extras
     kdePackages.qt6ct
-    qt6Packages.qt6ct
     kdePackages.plasma-integration
   ];
 
   home.sessionVariables.GSETTINGS_SCHEMA_DIR = "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas";
-
   home.sessionVariables.PKG_CONFIG_PATH = with pkgs;
     lib.concatStringsSep ":" [
       (lib.makeSearchPathOutput "dev" "lib/pkgconfig" [
