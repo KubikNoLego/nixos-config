@@ -1,5 +1,11 @@
-{ ... }: {
-
-  # Загрузчик и ядро общие для обоих устройств — см. modules/nixos/bootloader.nix.
-  # Здесь могут быть только хост-специфичные настройки загрузки ПК (если появится необходимость).
+{
+  pkgs,
+  lib,
+  ...
+}: {
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/sda";
+    useOSProber = true;
+  };
 }
