@@ -1,0 +1,93 @@
+{ lib, pkgs, ... }: {
+
+  services.greetd.enable = true;
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+
+    settings = {
+      cursor.size = 24;
+      keyboard.layout = "us";
+    };
+  };
+
+  programs.noctalia = {
+    enable = true;
+    systemd.enable = true;
+    recommendedServices.enable = true;
+  };
+  environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qt6ct";
+
+  programs.niri.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    ghostty
+    xwayland-satellite
+    grim
+    slurp
+  ];
+
+  xdg.portal = {
+    enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-gnome
+      kdePackages.xdg-desktop-portal-kde
+    ];
+
+    config.niri = {
+      default = lib.mkForce [ "kde" "gnome" "gtk" ];
+
+      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+
+    };
+  };
+
+  services.redis.servers."".enable = true;
+
+  environment.sessionVariables.STEAM_EXTRA_COMPAT_TOOLS_PATHS = "/home/kubik/.steam/compatibilitytools.d";
+
+  environment.variables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+  };
+
+  programs.throne = {
+    enable = true;
+    tunMode.enable = true;
+  };
+
+  programs.fish.enable = true;
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  programs.localsend.enable = true;
+
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    glib
+    nss
+    nspr
+    atk
+    at-spi2-atk
+    dbus
+    libX11
+    libXcomposite
+    libXdamage
+    libXext
+    libXfixes
+    libXrandr
+    mesa
+    expat
+    libxcb
+    libxkbcommon
+    systemd
+    alsa-lib
+    libgbm
+  ];
+}

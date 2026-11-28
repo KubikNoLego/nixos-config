@@ -1,5 +1,5 @@
 {
-  description = "NixOS with Niri and Noctalia";
+  description = "NixOS with Niri and Noctalia (desktop + laptop)";
 
   inputs = {
     nix-flatpak.url = "github:gmodena/nix-flatpak";
@@ -22,19 +22,21 @@
     nix-flatpak,
     ...
   } @ inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-
-      specialArgs = {
-        inherit inputs;
-      };
-
+      specialArgs = { inherit inputs; };
       modules = [
-        ./hosts/default/hardware-configuration.nix
-        ./hosts/default/configuration.nix
-        noctalia.nixosModules.default
-        home-manager.nixosModules.default
-        nix-flatpak.nixosModules.nix-flatpak
+        ./hosts/desktop/default.nix
+        home-manager.nixosModules.home-manager
+      ];
+    };
+
+    nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./hosts/laptop/default.nix
+        home-manager.nixosModules.home-manager
       ];
     };
   };
