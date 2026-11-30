@@ -44,7 +44,6 @@
     cava
     vitetris
     kdePackages.dolphin
-    nautilus
     adw-gtk3
     kdePackages.qtsvg
     kdePackages.kio-extras

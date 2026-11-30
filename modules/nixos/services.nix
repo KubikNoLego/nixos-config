@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  inputs,
   ...
 }: {
   services.displayManager.noctalia-greeter = {
@@ -18,7 +19,7 @@
     recommendedServices.enable = true;
   };
   environment.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "qt6ct";
+    QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
     QT_PLUGIN_PATH = "${pkgs.kdePackages.kio}/lib/qt-6/plugins";
     XDG_DATA_DIRS = [
       "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
@@ -33,10 +34,13 @@
     slurp
   ];
 
+  services.gvfs.enable = true;
+
   xdg.portal = {
     enable = true;
 
     extraPortals = with pkgs; [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
       xdg-desktop-portal-gtk
       xdg-desktop-portal-gnome
       kdePackages.xdg-desktop-portal-kde
@@ -45,7 +49,7 @@
     config.niri = {
       default = lib.mkForce ["kde" "gnome" "gtk"];
 
-      "org.freedesktop.impl.portal.FileChooser" = ["kde"];
+      "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
       "org.freedesktop.impl.portal.ScreenCast" = ["gnome"];
     };
   };
