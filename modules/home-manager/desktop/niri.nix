@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}: {
   wayland.windowManager.niri = {
     enable = true;
 
@@ -12,9 +18,18 @@
     portalPackage = null;
     xwaylandSatellitePackage = null;
 
-    checkConfig = true;
+    checkConfig = false;
 
     settings = {
+      debug = lib.optionalAttrs (osConfig.networking.hostName == "laptop") {
+        render-drm-device = "/dev/dri/by-path/pci-0000:00:02.0-render";
+
+        _children = [
+          {
+            ignore-drm-device = "/dev/dri/by-path/pci-0000:01:00.0-render";
+          }
+        ];
+      };
       # ---------------------------------------------------------------------
       # Input
       # ---------------------------------------------------------------------
@@ -466,5 +481,8 @@
         "Mod+Shift+P".power-off-monitors = {};
       };
     };
+    extraConfig = ''
+      include "${config.xdg.configHome}/niri/noctalia.kdl"
+    '';
   };
 }
