@@ -8,7 +8,6 @@
     firefox
     telegram-desktop
     mpv
-    imv
     vesktop
     yt-dlp
     obs-studio
@@ -43,7 +42,8 @@
     lutris
     cava
     vitetris
-    kdePackages.dolphin
+    kdePackages.okular
+    kdePackages.gwenview
     adw-gtk3
     kdePackages.qtsvg
     kdePackages.kio-extras
