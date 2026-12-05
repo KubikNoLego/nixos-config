@@ -18,6 +18,9 @@
     systemd.enable = true;
     recommendedServices.enable = true;
   };
+
+  programs.umbriel.enable = true;
+
   environment.sessionVariables = {
     QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
     QT_PLUGIN_PATH = "${pkgs.kdePackages.kio}/lib/qt-6/plugins";
@@ -79,6 +82,7 @@
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
+    openssl
     stdenv.cc.cc.lib
     vulkan-loader
     glib

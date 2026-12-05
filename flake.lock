@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796055841,
-        "narHash": "sha256-FY7SCS7c+1abJPdoQfHdx0H/oWVH5HOeMYM5kRuYwd4=",
+        "lastModified": 1796442876,
+        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8773bc13147634e7cbde7342487fb0ee6b16314c",
+        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
         "type": "github"
       },
       "original": {
@@ -25,11 +25,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796055816,
-        "narHash": "sha256-bbT6Sb3uzYjpLOwrXWNb2v8amh/vOwTubQfXCvj2Yfg=",
+        "lastModified": 1796463830,
+        "narHash": "sha256-Ti9xY4XV4QwJ3Jy+LAJe+KECCU0vj+OcA7S7o2EYkDc=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "f321d906fef2cd6c904fd135671f50ab61c7e7b2",
+        "rev": "5faaa0f4b79634784708ebe42493fc8dab3a4cc8",
         "type": "github"
       },
       "original": {
@@ -136,11 +136,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -163,16 +163,29 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs_5": {
+      "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
     "noctalia": {
       "inputs": {
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796001216,
-        "narHash": "sha256-Bb+EZ9HMzHTEmd7mb4LV4eZN0W0M9P5VBEleWpB6iws=",
+        "lastModified": 1796393461,
+        "narHash": "sha256-6HOX1VaaED+4PUlTkJTtDDi7NO59TFObTVfbjsy11fc=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "9821cc37407a6e74579c0dd99533aa8d6d11740e",
+        "rev": "16e4fbe501dfc93813905a981a6b9e8724870577",
         "type": "github"
       },
       "original": {
@@ -188,7 +201,48 @@
         "millennium": "millennium",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",
-        "noctalia": "noctalia"
+        "noctalia": "noctalia",
+        "umbriel": "umbriel"
+      }
+    },
+    "umbriel": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_5",
+        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
+      },
+      "locked": {
+        "lastModified": 1796467266,
+        "narHash": "sha256-FnGs6xsaTslcZu5CynPG5JonQYPyAz9lCL8AU/I+uVw=",
+        "owner": "noctalia-dev",
+        "repo": "umbriel",
+        "rev": "8cdbefca3f41668b10ff24fac1db139c3f83298a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "umbriel",
+        "type": "github"
+      }
+    },
+    "xdg-desktop-portal-umbriel": {
+      "inputs": {
+        "nixpkgs": [
+          "umbriel",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796466999,
+        "narHash": "sha256-V/i/6mhOFLdtNj4lK8AHjRUcRVhM9P4vQV8V7DQGtS0=",
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
+        "rev": "fe83fe9b80c76fe5e5d1ba05ec6cf1d869f6e60a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
       }
     }
   },

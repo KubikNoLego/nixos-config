@@ -1,6 +1,7 @@
 {inputs, ...}: {
   imports = [
     inputs.luciole.homeModules.default
+    inputs.umbriel.homeModules.default
 
     ./shell/fish.nix
     ./shell/starship.nix
@@ -10,6 +11,7 @@
     ./desktop/applications.nix
     ./desktop/themes.nix
     ./desktop/niri.nix
+    ./desktop/umbriel.nix
     ./programs/steam.nix
     ./programs/other.nix
   ];

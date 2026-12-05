@@ -6,6 +6,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     noctalia.url = "github:noctalia-dev/noctalia";
+    umbriel.url = "github:noctalia-dev/umbriel";
     luciole.url = "github:noctalia-dev/luciole";
 
     millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
@@ -19,6 +20,7 @@
   outputs = {
     nixpkgs,
     noctalia,
+    umbriel,
     home-manager,
     nix-flatpak,
     ...
