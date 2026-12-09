@@ -24,6 +24,7 @@
       noto-fonts-color-emoji
       dejavu_fonts
       fontconfig
+      liberation_ttf
       freetype
       unifont
     ];

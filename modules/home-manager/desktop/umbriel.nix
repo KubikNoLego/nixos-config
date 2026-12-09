@@ -109,6 +109,14 @@
             match.app_id = "^com[.]mitchellh[.]ghostty$";
             blur = true;
           }
+
+          # Размытие Zed Editor
+          {
+            match.app_id = "^dev[.]zed[.]Zed$";
+            blur = true;
+            blur_optimized = false;
+            blur_ignore_alpha = 0.01;
+          }
         ];
 
         # ---------------------------------------------------------------

@@ -20,23 +20,89 @@
 
   programs.fastfetch = {
     enable = true;
+
     settings = {
       logo = {
-        position = "auto";
+        position = "left";
       };
 
       display = {
-        separator = ": ";
+        separator = " 󰁔 ";
       };
 
       modules = [
         "title"
         "separator"
-        "os"
-        "uptime"
-        "wm"
-        "memory"
-        "swap"
+
+        {
+          type = "os";
+          key = "󰣇 OS";
+        }
+        {
+          type = "host";
+          key = "󰌢 Host";
+        }
+        {
+          type = "kernel";
+          key = "󰒋 Kernel";
+        }
+        {
+          type = "uptime";
+          key = "󰅐 Uptime";
+        }
+
+        "break"
+
+        {
+          type = "shell";
+          key = "󰆍 Shell";
+        }
+        {
+          type = "terminal";
+          key = "󰞷 Terminal";
+        }
+        {
+          type = "wm";
+          key = "󰖲 WM";
+        }
+        {
+          type = "packages";
+          key = "󰏖 Packages";
+          format = "{flatpak-all} Flatpak, {nix-all} Nix";
+        }
+
+        "break"
+
+        {
+          type = "cpu";
+          key = "󰻠 CPU";
+          format = "{name}";
+        }
+        {
+          type = "gpu";
+          key = "󰢮 GPU";
+          format = "{name}";
+        }
+        {
+          type = "memory";
+          key = "󰍛 Memory";
+        }
+        {
+          type = "swap";
+          key = "󰓡 Swap";
+        }
+        {
+          type = "disk";
+          key = "󰋊 Disk";
+          format = "{size-used} / {size-total} ({size-percentage})";
+        }
+
+        "break"
+
+        {
+          type = "battery";
+          key = "󰁹 Battery";
+        }
       ];
     };
   };

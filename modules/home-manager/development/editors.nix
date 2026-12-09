@@ -1,5 +1,4 @@
-{ pkgs, ... }: {
-
+{pkgs, ...}: {
   programs.neovim = {
     enable = true;
     defaultEditor = true;
@@ -8,7 +7,7 @@
   };
 
   programs.vscode = {
-    enable = true;
+    enable = false;
 
     profiles.default = {
       # === Настройки settings.json ===
@@ -51,7 +50,7 @@
         "nix.serverSettings" = {
           nixd = {
             nixpkgs.expr = "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs { }";
-            formatting.command = [ "alejandra" ];
+            formatting.command = ["alejandra"];
             options = {
               nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options";
               "home-manager".expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
@@ -77,6 +76,114 @@
         ms-azuretools.vscode-docker
         jnoortheen.nix-ide
       ];
+    };
+  };
+
+  programs.zed-editor = {
+    enable = true;
+
+    extensions = [
+      "nix"
+      "sql"
+      "python"
+      "rust"
+      "toml"
+      "dockerfile"
+      "ruff"
+    ];
+
+    userSettings = {
+      # Editor
+      buffer_font_family = "JetBrainsMono Nerd Font";
+      buffer_font_size = 16;
+      buffer_line_height = {
+        custom = 1.6;
+      };
+      vim_mode = true;
+
+      format_on_save = "on";
+      soft_wrap = "none";
+
+      # Terminal
+      terminal = {
+        font_family = "JetBrainsMono Nerd Font";
+        font_size = 13;
+        line_height = {
+          custom = 1.4;
+        };
+      };
+
+      edit_predictions = {
+        provider = "copilot";
+      };
+
+      languages = {
+        Python = {
+          language_servers = [
+            "basedpyright"
+            "ruff"
+          ];
+
+          format_on_save = "on";
+
+          code_actions_on_format = {
+            "source.organizeImports.ruff" = true;
+          };
+
+          formatter = {
+            language_server = {
+              name = "ruff";
+            };
+          };
+        };
+        Nix = {
+          language_servers = [
+            "nixd"
+            "!nil"
+          ];
+
+          formatter = {
+            external = {
+              command = "alejandra";
+              arguments = [
+                "--quiet"
+                "--"
+              ];
+            };
+          };
+        };
+      };
+
+      lsp = {
+        basedpyright = {
+          settings.basedpyright.analysis = {
+            diagnosticMode = "workspace";
+            typeCheckingMode = "basic";
+            autoImportCompletions = true;
+            useLibraryCodeForTypes = true;
+            diagnosticSeverityOverrides = {
+              reportOptionalMemberAccess = "none";
+              reportOptionalCall = "none";
+              reportAttributeAccessIssue = "none";
+            };
+          };
+        };
+      };
+
+      # Nixd
+      lsp.nixd.settings = {
+        nixpkgs.expr = "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs { }";
+
+        formatting.command = [
+          "alejandra"
+        ];
+
+        options = {
+          nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options";
+
+          "home-manager".expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
+        };
+      };
     };
   };
 }

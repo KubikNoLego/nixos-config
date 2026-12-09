@@ -78,10 +78,9 @@
     binfmt = true;
   };
 
-  programs.localsend.enable = true;
-
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
+    zlib
     openssl
     stdenv.cc.cc.lib
     vulkan-loader

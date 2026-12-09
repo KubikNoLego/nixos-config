@@ -11,10 +11,19 @@
     vesktop
     yt-dlp
     obs-studio
+    obsidian
+
+    qbittorrent
+    haruna
+    eza
+    bat
+    ripgrep
 
     nodejs
     nixd
     alejandra
+    basedpyright
+    ruff
     rustc
     cargo
     rustfmt
@@ -30,8 +39,10 @@
     webkitgtk_4_1.dev
     librsvg.dev
     zlib
+    localsend
     librsvg
     lazygit
+    libreoffice
 
     upscayl
     kdePackages.kdenlive
