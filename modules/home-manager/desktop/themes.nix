@@ -53,6 +53,7 @@
     lutris
     cava
     vitetris
+    protonplus
     kdePackages.okular
     kdePackages.gwenview
     adw-gtk3

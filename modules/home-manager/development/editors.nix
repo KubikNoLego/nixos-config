@@ -104,6 +104,58 @@
       format_on_save = "on";
       soft_wrap = "none";
 
+      language_models = {
+        openai_compatible = {
+          ProxyAPI = {
+            api_url = "https://api.proxyapi.ru/v1";
+
+            available_models = [
+              {
+                name = "deepseek/deepseek-v4.1-flash";
+                display_name = "DeepSeek V4.1 Flash";
+                max_tokens = 1050000;
+              }
+              {
+                name = "qwen/qwen4-35b-a3b";
+                display_name = "Qwen4 35B A3B";
+                max_tokens = 1050000;
+              }
+              {
+                name = "qwen/qwen3-coder-next";
+                display_name = "Qwen3 Coder Next";
+                max_tokens = 262144;
+              }
+            ];
+          };
+        };
+      };
+
+      # Agent
+      agent = {
+        default_model = {
+          provider = "ProxyAPI";
+          model = "qwen/qwen4-35b-a3b";
+          enable_thinking = false;
+        };
+
+        commit_message_model = {
+          provider = "ProxyAPI";
+          model = "qwen/qwen4-35b-a3b";
+          enable_thinking = false;
+        };
+
+        default_profile = "ask";
+
+        tool_permissions = {
+          tools = {
+            terminal.default = "allow";
+          };
+        };
+
+        favorite_models = [];
+        model_parameters = [];
+      };
+
       # Terminal
       terminal = {
         font_family = "JetBrainsMono Nerd Font";
@@ -118,6 +170,11 @@
       };
 
       languages = {
+        Rust = {
+          language_servers = [
+            "rust-analyzer"
+          ];
+        };
         Python = {
           language_servers = [
             "basedpyright"
@@ -155,6 +212,22 @@
       };
 
       lsp = {
+        rust-analyzer = {
+          initialization_options = {
+            check.command = "clippy";
+
+            inlayHints = {
+              maxLength = 100;
+
+              closureReturnTypeHints.enable = "always";
+
+              lifetimeElisionHints = {
+                enable = "skip_trivial";
+                useParameterNames = true;
+              };
+            };
+          };
+        };
         basedpyright = {
           settings.basedpyright.analysis = {
             diagnosticMode = "workspace";
@@ -168,20 +241,18 @@
             };
           };
         };
-      };
+        nixd.settings = {
+          nixpkgs.expr = "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs { }";
 
-      # Nixd
-      lsp.nixd.settings = {
-        nixpkgs.expr = "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs { }";
+          formatting.command = [
+            "alejandra"
+          ];
 
-        formatting.command = [
-          "alejandra"
-        ];
+          options = {
+            nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options";
 
-        options = {
-          nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options";
-
-          "home-manager".expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
+            "home-manager".expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
+          };
         };
       };
     };
