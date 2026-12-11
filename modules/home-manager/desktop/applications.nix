@@ -1,6 +1,27 @@
-{...}: {
-  programs.ghostty = {
+{pkgs, ...}: {
+  programs.kitty = {
     enable = true;
+
+    settings = {
+      font_family = "JetBrainsMono Nerd Font";
+      font_size = 12;
+      disable_ligatures = "never";
+
+      confirm_os_window_close = 0;
+
+      cursor_shape = "beam";
+      cursor_trail = 1;
+      shell = "${pkgs.fish}/bin/fish";
+
+      url_style = "curly";
+      window_padding_width = 14;
+      background_opacity = "0.7";
+
+      mouse_hide_wait = 3;
+    };
+  };
+  programs.ghostty = {
+    enable = false;
 
     settings = {
       theme = "noctalia";

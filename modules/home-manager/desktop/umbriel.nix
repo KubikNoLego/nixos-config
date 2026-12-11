@@ -110,6 +110,11 @@
             blur = true;
           }
 
+          {
+            match.app_id = "^kitty$";
+            blur = true;
+          }
+
           # Размытие Zed Editor
           {
             match.app_id = "^dev[.]zed[.]Zed$";
@@ -159,7 +164,7 @@
           "Mod+Shift+Slash" = "cheatsheet-toggle";
 
           # Applications
-          "Mod+Return" = "spawn ghostty";
+          "Mod+Return" = "spawn kitty";
           "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
           "Mod+Shift+Return" = "spawn noctalia msg panel-toggle wallpaper";
           "Mod+Shift+Q" = "spawn noctalia msg panel-toggle session";

@@ -182,6 +182,20 @@
             ];
           };
         }
+        {
+          window-rule = {
+            _children = [
+              {
+                match._props = {
+                  app-id = "^com\\.mitchellh\\.kitty$";
+                };
+              }
+              {
+                background-effect.blur = true;
+              }
+            ];
+          };
+        }
       ];
 
       # ---------------------------------------------------------------------
@@ -194,8 +208,8 @@
 
         # Applications
         "Mod+Return" = {
-          _props.hotkey-overlay-title = "Open a Terminal: ghostty";
-          spawn = ["ghostty"];
+          _props.hotkey-overlay-title = "Open a Terminal: kitty";
+          spawn = ["kitty"];
         };
 
         "Mod+Space" = {
