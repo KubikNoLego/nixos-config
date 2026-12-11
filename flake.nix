@@ -9,7 +9,7 @@
     umbriel.url = "github:noctalia-dev/umbriel";
     luciole.url = "github:noctalia-dev/luciole";
 
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     home-manager = {
       url = "github:nix-community/home-manager";

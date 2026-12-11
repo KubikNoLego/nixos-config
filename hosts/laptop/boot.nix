@@ -1,9 +1,16 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }: {
-  # Загрузчик ноутбука (UEFI)
+  nixpkgs.overlays = [
+    inputs.nix-cachyos-kernel.overlays.pinned
+  ];
+
+  boot.kernelPackages =
+    pkgs.cachyosKernels.linuxPackages-cachyos-bore;
+
   boot.loader.grub = {
     enable = true;
     efiSupport = true;

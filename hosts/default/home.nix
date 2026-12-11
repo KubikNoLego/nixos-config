@@ -61,7 +61,6 @@
     kdePackages.kdenlive
     krita
 
-    millennium
     heroic
     lutris
     cava

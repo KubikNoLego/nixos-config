@@ -1,8 +1,7 @@
-{ pkgs, ... }: {
-
+{pkgs, ...}: {
   programs.steam = {
     enable = true;
-    package = pkgs.millennium-steam;
+    package = pkgs.steamWithMillennium;
     gamescopeSession.enable = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin

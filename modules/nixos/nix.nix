@@ -1,15 +1,23 @@
-{ inputs, ... }: {
-
+{inputs, ...}: {
   nixpkgs.config.allowUnfree = true;
 
   nixpkgs.config.problems.handlers."gtk+".broken = "warn";
 
-  nixpkgs.overlays = import ../../overlays/default.nix { inherit inputs; };
+  nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
 
-  nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
+  nix.settings = {
+    experimental-features = ["nix-command" "flakes"];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    substituters = [
+      "https://cache.lantian.pub/lantian"
+      "https://cache.nixos.org"
+    ];
 
+    trusted-public-keys = [
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    ];
+  };
   system.autoUpgrade = {
     enable = true;
     dates = "weekly";

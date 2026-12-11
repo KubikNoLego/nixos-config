@@ -1,5 +1,4 @@
-{ inputs, ... }: {
-
+{inputs, ...}: {
   imports = [
     ./hardware-configuration.nix
     ./boot.nix
@@ -24,9 +23,22 @@
 
   networking.hostName = "desktop";
 
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-  home-manager.extraSpecialArgs = { inherit inputs; };
-  home-manager.backupFileExtension = ".bak";
-  home-manager.users.kubik = import ../../users/kubik/default.nix;
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = {inherit inputs;};
+    backupFileExtension = ".bak";
+    users.kubik = import ../../users/kubik/default.nix;
+  };
+  users.users.guest = {
+    isNormalUser = true;
+    description = "Temporary user";
+    extraGroups = [
+      "networkmanager"
+      "video"
+      "render"
+    ];
+  };
+
+  home-manager.users.guest = import ../../users/guest/default.nix;
 }
