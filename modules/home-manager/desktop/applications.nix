@@ -19,6 +19,10 @@
 
       mouse_hide_wait = 3;
     };
+
+    extraConfig = ''
+      include themes/noctalia.conf
+    '';
   };
   programs.ghostty = {
     enable = false;
