@@ -415,8 +415,8 @@
         };
       }
       // lib.optionalAttrs (osConfig.networking.hostName == "laptop") {
-        # Niri used Intel for rendering and ignored the NVIDIA GPU.
-        # Umbriel has no direct render-drm-device equivalent.
+        # PRIME offload на ноутбуке: рендеринг через Intel GPU, NVIDIA
+        # GPU игнорируется (у Umbriel нет прямого аналога render-drm-device).
         drm.ignored_pci_addresses = ["0000:01:00.0"];
       };
   };

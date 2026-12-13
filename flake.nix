@@ -1,5 +1,5 @@
 {
-  description = "NixOS with Niri and Noctalia (desktop + laptop)";
+  description = "NixOS with Umbriel and Noctalia (desktop + laptop)";
 
   inputs = {
     nix-flatpak.url = "github:gmodena/nix-flatpak";
@@ -19,10 +19,7 @@
 
   outputs = {
     nixpkgs,
-    noctalia,
-    umbriel,
     home-manager,
-    nix-flatpak,
     ...
   } @ inputs: {
     nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {

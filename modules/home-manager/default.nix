@@ -5,16 +5,21 @@
 
     ./shell/fish.nix
     ./shell/starship.nix
+
+    ./editors/editors.nix
+
     ./development/git.nix
-    ./development/editors.nix
     ./development/development.nix
-    ./desktop/applications.nix
-    ./desktop/themes.nix
-    ./desktop/niri.nix
-    ./desktop/umbriel.nix
-    ./programs/steam.nix
-    ./programs/other.nix
+
+    ./applications/applications.nix
+    ./applications/packages.nix
+    ./applications/steam.nix
+
+    ./themes/themes.nix
+
+    ./umbriel/umbriel.nix
   ];
+
   programs.luciole = {
     enable = true;
   };

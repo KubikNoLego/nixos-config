@@ -1,11 +1,6 @@
-{config, ...}: {
-  # === NVIDIA GeForce GTX 1050Ti (Pascal) ===
+{...}: {
+  # Видеодрайверы ПК (NVIDIA-only). Базовые настройки NVIDIA —
+  # в modules/nixos/hardware/nvidia.nix, общая графика —
+  # в modules/nixos/hardware/graphics.nix.
   services.xserver.videoDrivers = ["nvidia"];
-
-  hardware.nvidia = {
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-    open = false;
-    modesetting.enable = true;
-    nvidiaSettings = true;
-  };
 }

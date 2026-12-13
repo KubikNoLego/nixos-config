@@ -9,8 +9,8 @@
 
   imports = [
     inputs.umbriel.homeModules.default
-    ../../modules/home-manager/desktop/umbriel.nix
-    ../../modules/home-manager/desktop/applications.nix
+    ../../modules/home-manager/umbriel/umbriel.nix
+    ../../modules/home-manager/applications/applications.nix
   ];
 
   home.packages = with pkgs; [

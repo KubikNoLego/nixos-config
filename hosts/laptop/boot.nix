@@ -1,18 +1,7 @@
-{
-  pkgs,
-  lib,
-  inputs,
-  ...
-}: {
-  nixpkgs.overlays = [
-    inputs.nix-cachyos-kernel.overlays.pinned
-  ];
-
-  boot.kernelPackages =
-    pkgs.cachyosKernels.linuxPackages-cachyos-bore;
-
+{lib, ...}: {
+  # EFI-загрузка ноутбука. Общие параметры GRUB и ядро (CachyOS BORE)
+  # задаются в modules/nixos/core/boot.nix.
   boot.loader.grub = {
-    enable = true;
     efiSupport = true;
     device = lib.mkForce "nodev";
   };
