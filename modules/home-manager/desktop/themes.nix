@@ -4,6 +4,7 @@
   ...
 }: {
   home.packages = with pkgs; [
+    kid3
     btop
     firefox
     telegram-desktop
