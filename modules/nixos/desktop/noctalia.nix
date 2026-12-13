@@ -1,6 +1,7 @@
 {...}: {
   services.displayManager.noctalia-greeter = {
     enable = true;
+    passwordlessSyncUsers = ["kubik"];
 
     settings = {
       cursor.size = 24;
