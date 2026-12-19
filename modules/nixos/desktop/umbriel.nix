@@ -16,5 +16,6 @@
     xwayland-satellite
     grim
     slurp
+    libsecret
   ];
 }
