@@ -19,7 +19,6 @@
       "app.zen_browser.zen"
       "sh.ppy.osu"
       "org.onlyoffice.desktopeditors"
-      "io.dbeaver.DBeaverCommunity"
       "org.prismlauncher.PrismLauncher"
       "com.github.tchx84.Flatseal"
       "io.bassi.Amberol"

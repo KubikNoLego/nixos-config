@@ -16,6 +16,7 @@
 
     qbittorrent
     haruna
+    dbgate
     eza
     bat
     ripgrep
