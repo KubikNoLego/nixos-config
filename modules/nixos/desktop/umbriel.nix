@@ -1,6 +1,8 @@
 {pkgs, ...}: {
   # Umbriel — единственный Wayland-композитор на обеих машинах.
   programs.umbriel.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
 
   environment.sessionVariables = {
     QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
@@ -10,8 +12,6 @@
     ];
   };
 
-  # Утилиты десктоп-сессии: XWayland для X11-приложений и
-  # grim/slurp для скриншотов (используются экосистемой Umbriel/Noctalia).
   environment.systemPackages = with pkgs; [
     xwayland-satellite
     grim
